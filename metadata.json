@@ -1,0 +1,6 @@
+{
+  "name": "HUMAN LIMIT",
+  "description": "An interactive human physiology survival simulation featuring five extreme expeditions, dynamic vital-sign telemetry, and the ATLAS AI physiology guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
