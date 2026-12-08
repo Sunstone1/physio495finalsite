@@ -6,6 +6,7 @@ import type {
   PlayableCharacter,
 } from "../types/game";
 import { DIFFICULTY_CONFIG } from "../engine/physiology";
+import { resolveAssetUrl } from "../utils/sceneMedia";
 
 interface CinematicJourneyIntroProps {
   playerName: string;
@@ -50,7 +51,7 @@ export const CinematicJourneyIntro: React.FC<CinematicJourneyIntroProps> = ({
       <div className="absolute inset-0 overflow-hidden">
         {!imgFailed ? (
           <img
-            src={expedition.imagePath}
+            src={resolveAssetUrl(expedition.imagePath)}
             alt={expedition.title}
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
@@ -188,7 +189,7 @@ export const CinematicJourneyIntro: React.FC<CinematicJourneyIntroProps> = ({
               <div className="flex items-center gap-4">
                 {!portraitFailed ? (
                   <img
-                    src={character.portraitPath}
+                    src={resolveAssetUrl(character.portraitPath)}
                     alt={character.name}
                     referrerPolicy="no-referrer"
                     onError={() => setPortraitFailed(true)}

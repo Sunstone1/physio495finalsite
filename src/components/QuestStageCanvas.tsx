@@ -22,6 +22,7 @@ import type {
 import {
   computeOverallConditionPct,
   getStageSceneImage,
+  resolveAssetUrl,
 } from "../utils/sceneMedia";
 
 interface QuestStageCanvasProps {
@@ -737,7 +738,7 @@ export const QuestStageCanvas: React.FC<QuestStageCanvasProps> = ({
           <div className="pointer-events-auto flex items-center gap-3 rounded-xl border border-white/15 bg-[#070A0F]/88 backdrop-blur-md p-2.5 max-w-sm">
             {!portraitFailed ? (
               <img
-                src={character.portraitPath}
+                src={resolveAssetUrl(character.portraitPath)}
                 alt={character.name}
                 referrerPolicy="no-referrer"
                 onError={() => setPortraitFailed(true)}

@@ -55,8 +55,14 @@ export const AtlasPanel: React.FC<AtlasPanelProps> = ({
   React.useEffect(() => {
     if (!isOpen) return;
     fetch("/api/health")
-      .then((r) => r.json())
-      .then((d) => setAtlasOnline(Boolean(d.atlasAvailable)))
+      .then(async (r) => {
+        const contentType = r.headers.get("content-type") || "";
+        if (!r.ok || !contentType.includes("application/json")) {
+          return { atlasAvailable: false };
+        }
+        return r.json();
+      })
+      .then((d) => setAtlasOnline(Boolean(d?.atlasAvailable)))
       .catch(() => setAtlasOnline(false));
   }, [isOpen]);
 
@@ -120,6 +126,17 @@ export const AtlasPanel: React.FC<AtlasPanelProps> = ({
           userQuestion: question,
         }),
       });
+
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        const localHint = generateLocalPhysiologyHint(vitals, environment, expedition.id);
+        appendMessage({
+          role: "atlas",
+          source: "local-manual",
+          content: localHint,
+        });
+        return;
+      }
 
       const data = await res.json();
       if (!res.ok) {

@@ -1,31 +1,50 @@
 import type { ExpeditionId, VitalSigns } from "../types/game";
 import { clamp } from "../engine/physiology";
 
+export function resolveAssetUrl(assetPath: string): string {
+  if (!assetPath) return assetPath;
+  if (/^(https?:|data:|blob:)/i.test(assetPath)) return assetPath;
+  const base = import.meta.env.BASE_URL || "/";
+  const normalizedBase = base.endsWith("/") ? base : `${base}/`;
+  const cleanPath = assetPath.startsWith("/") ? assetPath.slice(1) : assetPath;
+  return `${normalizedBase}${cleanPath}`;
+}
+
 export function getStageSceneImage(
   expeditionId: ExpeditionId,
   stageIndex: number
 ): string {
   switch (expeditionId) {
     case "everest":
-      return stageIndex >= 3
-        ? "/src/assets/images/scene_everest_storm_1796166358698.jpg"
-        : "/src/assets/images/expedition_everest_1796165013509.jpg";
+      return resolveAssetUrl(
+        stageIndex >= 3
+          ? "/src/assets/images/scene_everest_storm_1796166358698.jpg"
+          : "/src/assets/images/expedition_everest_1796165013509.jpg"
+      );
     case "desert":
-      return stageIndex >= 3
-        ? "/src/assets/images/scene_desert_dusk_1796166360203.jpg"
-        : "/src/assets/images/expedition_desert_1796165014768.jpg";
+      return resolveAssetUrl(
+        stageIndex >= 3
+          ? "/src/assets/images/scene_desert_dusk_1796166360203.jpg"
+          : "/src/assets/images/expedition_desert_1796165014768.jpg"
+      );
     case "arctic":
-      return stageIndex >= 3
-        ? "/src/assets/images/scene_arctic_cabin_1796166361686.jpg"
-        : "/src/assets/images/expedition_arctic_1796165015974.jpg";
+      return resolveAssetUrl(
+        stageIndex >= 3
+          ? "/src/assets/images/scene_arctic_cabin_1796166361686.jpg"
+          : "/src/assets/images/expedition_arctic_1796165015974.jpg"
+      );
     case "deep":
-      return stageIndex >= 3
-        ? "/src/assets/images/scene_deep_abyss_1796166751229.jpg"
-        : "/src/assets/images/expedition_deep_1796165014011.jpg";
+      return resolveAssetUrl(
+        stageIndex >= 3
+          ? "/src/assets/images/scene_deep_abyss_1796166751229.jpg"
+          : "/src/assets/images/expedition_deep_1796165014011.jpg"
+      );
     case "ultramarathon":
-      return stageIndex >= 3
-        ? "/src/assets/images/scene_ultra_night_1796166750476.jpg"
-        : "/src/assets/images/expedition_ultramarathon_1796165015513.jpg";
+      return resolveAssetUrl(
+        stageIndex >= 3
+          ? "/src/assets/images/scene_ultra_night_1796166750476.jpg"
+          : "/src/assets/images/expedition_ultramarathon_1796165015513.jpg"
+      );
   }
 }
 

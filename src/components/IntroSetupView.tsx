@@ -8,6 +8,7 @@ import type {
   PlayableCharacter,
 } from "../types/game";
 import { DIFFICULTY_CONFIG } from "../engine/physiology";
+import { resolveAssetUrl } from "../utils/sceneMedia";
 
 interface IntroSetupViewProps {
   playerName: string;
@@ -53,7 +54,7 @@ export const IntroSetupView: React.FC<IntroSetupViewProps> = ({
         <div className="absolute inset-0">
           {!failedImages[featured.id] ? (
             <img
-              src={featured.imagePath}
+              src={resolveAssetUrl(featured.imagePath)}
               alt={featured.title}
               referrerPolicy="no-referrer"
               onError={() => markImageFailed(featured.id)}
@@ -195,7 +196,7 @@ export const IntroSetupView: React.FC<IntroSetupViewProps> = ({
                           <div className="flex items-center gap-2.5 mb-1.5">
                             {!failedImages[`char-${ch.id}`] ? (
                               <img
-                                src={ch.portraitPath}
+                                src={resolveAssetUrl(ch.portraitPath)}
                                 alt={ch.name}
                                 referrerPolicy="no-referrer"
                                 onError={() => markImageFailed(`char-${ch.id}`)}
@@ -274,7 +275,7 @@ export const IntroSetupView: React.FC<IntroSetupViewProps> = ({
                 <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
                   {!failedImages[exp.id] ? (
                     <img
-                      src={exp.imagePath}
+                      src={resolveAssetUrl(exp.imagePath)}
                       alt={exp.title}
                       referrerPolicy="no-referrer"
                       onError={() => markImageFailed(exp.id)}
